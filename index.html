@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O.R.I.O.N — Sécurité Aérienne France | Surveillance Intelligente des Stades</title>
+  <style>
+    /* ==========================================================================
+       1. CHARTE GRAPHIQUE STRICTE : BLEU MARINE (#071120, #0B1F3A), NOIR & BLANC
+       ========================================================================== */
+    :root {
+      --navy-deep: #071120;
+      --navy-card: #0B1F3A;
+      --navy-border: #16325B;
+      --navy-accent: #1E3A63;
+      --black-pure: #000000;
+      --white-pure: #FFFFFF;
+      --white-soft: #F8FAFC;
+      --slate-ink: #0F172A;
+      --slate-text: #334155;
+      --slate-muted: #64748B;
+      --gray-line: #E2E8F0;
+      --glass-navy: rgba(7, 17, 32, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--black-pure);
+      color: var(--white-pure);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      background-color: var(--black-pure);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       2. BARRE DE NAVIGATION INSTITUTIONNELLE FIXE
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--white-pure);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--white-pure);
+    }
+
+    .btn-cta-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.3rem;
+      background-color: var(--white-pure);
+      color: var(--navy-deep);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 999px;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-cta-white:hover {
+      background-color: var(--white-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white-pure);
+      font-size: 0.84rem;
+      font-weight: 500;
+      border-radius: 999px;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .btn-outline-white:hover {
+      border-color: var(--white-pure);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION PLEIN ÉCRAN + RADAR TACTIQUE SUR CANVAS
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      background: radial-gradient(circle at 75% 38%, #0B1F3A 0%, #071120 48%, #000000 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(11, 31, 58, 0.92);
+      border: 1px solid var(--navy-border);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--white-pure);
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--white-pure);
+      box-shadow: 0 0 10px var(--white-pure);
+      animation: dotPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4.2vw, 3.55rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--white-pure);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 580px;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .kpi-item strong {
+      display: block;
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-weight: 700;
+      color: var(--white-pure);
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 0.25rem;
+    }
+
+    /* Carte Radar Tactique Interactif sur Canvas */
+    .radar-card {
+      background: var(--navy-deep);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .radar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .radar-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      background: var(--black-pure);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.25rem;
+    }
+
+    .radar-tab {
+      padding: 0.55rem 0.45rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      border-radius: 9px;
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .radar-tab.active {
+      background: var(--navy-card);
+      color: var(--white-pure);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .radar-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 340px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0B1F3A 0%, #050C17 75%, #000000 100%);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    #radar-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .radar-caption {
+      margin-top: 1.1rem;
+      padding: 0.9rem 1rem;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+    }
+
+    .radar-caption-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white-pure);
+      margin-bottom: 0.2rem;
+    }
+
+    .radar-caption-desc {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .hero-kpis {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    /* ==========================================================================
+       4. ARCHITECTURE TECHNIQUE EN SCROLL SCRUBBING (500vh + STICKY)
+       ========================================================================== */
+    .scrollytelling-section {
+      position: relative;
+      height: 500vh;
+      width: 100%;
+      background-color: var(--black-pure);
+    }
+
+    .sticky-stage {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0B1F3A 0%, #071120 48%, #000000 100%);
+    }
+
+    #drone-canvas,
+    #drone-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    #drone-video {
+      display: none;
+      z-index: 0;
+    }
+
+    #drone-canvas {
+      display: block;
+      z-index: 0;
+    }
+
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at center,
+        rgba(0, 0, 0, 0.04) 36%,
+        rgba(0, 0, 0, 0.76) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stage-top-banner {
+      position: absolute;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      width: calc(100% - 2rem);
+      max-width: 1152px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      pointer-events: auto;
+    }
+
+    .stage-heading {
+      background: rgba(7, 17, 32, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1.15rem;
+    }
+
+    .stage-heading span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .stage-heading h2 {
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      font-weight: 700;
+      color: var(--white-pure);
+      letter-spacing: -0.01em;
+    }
+
+    .video-loader-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      background: rgba(7, 17, 32, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .video-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--white-pure);
+      opacity: 0.9;
+    }
+
+    .video-upload-label {
+      cursor: pointer;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--white-pure);
+      color: var(--navy-deep);
+      font-weight: 600;
+      font-size: 0.7rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .video-upload-label:hover {
+      opacity: 0.9;
+    }
+
+    .video-reset-btn {
+      display: none;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white-pure);
+      font-size: 0.68rem;
+    }
+
+    .annotations-layer {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1200px;
+      height: 100%;
+      padding: 1.5rem;
+      pointer-events: none;
+    }
+
+    .callout {
+      position: absolute;
+      max-width: 390px;
+      padding: 1.35rem 1.55rem;
+      background: var(--glass-navy);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-left: 3px solid var(--white-pure);
+      border-radius: var(--radius-md);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .callout.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .callout-index {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 0.4rem;
+    }
+
+    .callout-title {
+      font-size: clamp(1.18rem, 1.9vw, 1.45rem);
+      font-weight: 700;
+      color: var(--white-pure);
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.01em;
+    }
+
+    .callout-desc {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+    }
+
+    .callout[data-step="0"] { top: 24%; left: 4%; }
+    .callout[data-step="1"] { bottom: 14%; right: 4%; }
+    .callout[data-step="2"] { top: 44%; left: 4%; }
+    .callout[data-step="3"] { top: 44%; right: 4%; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.65rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .scroll-hint-bar {
+      width: 1px;
+      height: 20px;
+      background: linear-gradient(to bottom, var(--white-pure), transparent);
+    }
+
+    .scroll-hint.is-hidden {
+      opacity: 0;
+    }
+
+    .stage-progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 6;
+    }
+
+    .stage-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--white-pure);
+      will-change: width;
+    }
+
+    @media (max-width: 768px) {
+      .stage-top-banner {
+        top: 80px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .callout {
+        top: auto !important;
+        bottom: 9% !important;
+        left: 50% !important;
+        right: auto !important;
+        width: calc(100% - 2rem);
+        max-width: 420px;
+        padding: 1.1rem 1.25rem;
+        transform: translate(-50%, 16px);
+      }
+      .callout.is-visible {
+        transform: translate(-50%, 0);
+      }
+      .callout-desc {
+        font-size: 0.84rem;
+      }
+    }
+
+    /* ==========================================================================
+       5. SECTIONS STANDARDS (Alternance Blanc Pur, Blanc Cassé, Noir Pur)
+       ========================================================================== */
+    .section-white {
+      background-color: var(--white-pure);
+      color: var(--slate-ink);
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--gray-line);
+    }
+
+    .section-soft {
+      background-color: var(--white-soft);
+      color: var(--slate-ink);
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--gray-line);
+    }
+
+    .section-black {
+      background-color: var(--black-pure);
+      color: var(--white-pure);
+      padding: 6rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 3.25rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-white .section-kicker,
+    .section-soft .section-kicker {
+      color: var(--navy-card);
+    }
+
+    .section-black .section-kicker {
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .section-white .section-lead,
+    .section-soft .section-lead {
+      color: var(--slate-text);
+    }
+
+    .section-black .section-lead {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ==========================================================================
+       6. DIAGNOSTIC DE VULNÉRABILITÉ OPÉRATIONNELLE — LIGUE 1 FRANCE
+       ========================================================================== */
+    .diagnostic-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .diag-controls-card {
+      background: var(--white-pure);
+      border: 1px solid var(--gray-line);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(7, 17, 32, 0.05);
+    }
+
+    .diag-step-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .diag-step-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .diag-step-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--navy-card);
+      margin-bottom: 0.75rem;
+    }
+
+    .choice-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .choice-pill {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-line);
+      background: var(--white-soft);
+      color: var(--slate-ink);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: all var(--transition);
+    }
+
+    .choice-pill:hover {
+      border-color: var(--navy-card);
+    }
+
+    .choice-pill.selected {
+      background: var(--navy-card);
+      color: var(--white-pure);
+      border-color: var(--navy-card);
+      font-weight: 600;
+    }
+
+    .choice-pill-indicator {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-pill.selected .choice-pill-indicator::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--white-pure);
+    }
+
+    .shields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .shield-card {
+      background: var(--white-pure);
+      border: 1px solid var(--gray-line);
+      border-radius: var(--radius-md);
+      padding: 1.45rem;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .shield-card.is-priority {
+      background: var(--navy-deep);
+      color: var(--white-pure);
+      border-color: var(--navy-card);
+      box-shadow: 0 16px 36px rgba(7, 17, 32, 0.16);
+    }
+
+    .shield-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      background: var(--white-soft);
+      color: var(--navy-card);
+    }
+
+    .shield-card.is-priority .shield-badge {
+      background: var(--white-pure);
+      color: var(--navy-deep);
+    }
+
+    .shield-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .shield-card p {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--slate-text);
+    }
+
+    .shield-card.is-priority p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    @media (max-width: 960px) {
+      .diagnostic-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .shields-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       7. OFFRES & TARIFS (Fond Blanc #FFFFFF)
+       ========================================================================== */
+    .billing-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white-soft);
+      border: 1px solid var(--gray-line);
+      padding: 0.35rem;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 2.75rem;
+    }
+
+    .billing-btn {
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-text);
+      transition: all var(--transition);
+    }
+
+    .billing-btn.active {
+      background: var(--navy-card);
+      color: var(--white-pure);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--white-pure);
+      border: 1px solid var(--gray-line);
+      border-radius: var(--radius-lg);
+      padding: 2.15rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 45px rgba(7, 17, 32, 0.08);
+    }
+
+    .price-card.featured {
+      background: var(--navy-deep);
+      color: var(--white-pure);
+      border-color: var(--navy-card);
+      box-shadow: 0 24px 55px rgba(7, 17, 32, 0.22);
+    }
+
+    .price-duration {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--white-soft);
+      color: var(--navy-card);
+      margin-bottom: 1rem;
+    }
+
+    .price-card.featured .price-duration {
+      background: var(--white-pure);
+      color: var(--navy-deep);
+    }
+
+    .price-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-sub {
+      font-size: 0.86rem;
+      color: var(--slate-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .price-card.featured .price-sub {
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .price-amount {
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--gray-line);
+      border-bottom: 1px solid var(--gray-line);
+      margin-bottom: 1.5rem;
+    }
+
+    .price-card.featured .price-amount {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .price-value {
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .price-unit {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--slate-muted);
+      margin-top: 0.35rem;
+    }
+
+    .price-card.featured .price-unit {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.88rem;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .check-mark {
+      font-weight: 700;
+      color: var(--navy-card);
+    }
+
+    .price-card.featured .check-mark {
+      color: var(--white-pure);
+    }
+
+    .btn-navy-full {
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: 999px;
+      background: var(--navy-card);
+      color: var(--white-pure);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color var(--transition);
+    }
+
+    .btn-navy-full:hover {
+      background: var(--navy-deep);
+    }
+
+    .price-card.featured .btn-navy-full {
+      background: var(--white-pure);
+      color: var(--navy-deep);
+    }
+
+    .price-card.featured .btn-navy-full:hover {
+      background: var(--white-soft);
+    }
+
+    .included-banner {
+      margin-top: 2.25rem;
+      padding: 1.35rem 1.75rem;
+      background: var(--white-soft);
+      border: 1px solid var(--gray-line);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--slate-ink);
+    }
+
+    @media (max-width: 960px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       8. CONFORMITÉ, SÉCURITÉ & RSE (Fond Noir Pur #000000)
+       ========================================================================== */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .compliance-card {
+      background: var(--navy-deep);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius-md);
+      padding: 1.85rem;
+    }
+
+    .compliance-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .compliance-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white-pure);
+      margin-bottom: 0.65rem;
+    }
+
+    .compliance-card p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .compliance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       9. FOOTER SOBRE BLEU MARINE & MODALE DE DÉPLOIEMENT PAR RÉGION
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.74);
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    /* Modale */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      background: var(--navy-deep);
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      color: var(--white-pure);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white-pure);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-dialog h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-dialog p {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--black-pure);
+      border: 1px solid var(--navy-border);
+      color: var(--white-pure);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--white-pure);
+    }
+
+    .modal-confirmation {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .modal-confirmation.is-active {
+      display: block;
+    }
+
+    .confirm-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--white-pure);
+      color: var(--navy-deep);
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. BARRE DE NAVIGATION INSTITUTIONNELLE FIXE (Sans lien Secteurs)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Accueil O.R.I.O.N">
+        <!-- Logo Vectoriel SVG O.R.I.O.N (Étoile + Orbite + Drone) -->
+        <svg width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="42" height="42" rx="11" fill="#0B1F3A" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.2"/>
+          <ellipse cx="22" cy="23" rx="16" ry="6.5" transform="rotate(-18 22 23)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.88"/>
+          <path d="M33 9L34.3 12.2L37.5 13.5L34.3 14.8L33 18L31.7 14.8L28.5 13.5L31.7 12.2L33 9Z" fill="#FFFFFF"/>
+          <circle cx="22" cy="23" r="3.2" fill="#FFFFFF"/>
+          <path d="M14 19L19 22M30 19L25 22M14 27L19 24M30 27L25 24" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">O.R.I.O.N</span>
+          <span class="brand-sub">Sécurité Aérienne France</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#architecture">Architecture</a>
+        <a href="#diagnostic">Diagnostic</a>
+        <a href="#offres">Offres</a>
+        <a href="#conformite">Conformité</a>
+      </nav>
+
+      <button type="button" class="btn-cta-white" data-open-modal="Offre Essentielle (6h)">
+        Demander un déploiement
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         2. SECTION HERO PLEIN ÉCRAN + RADAR TACTIQUE INTERACTIF SUR CANVAS
+         ====================================================================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-badge">
+            <span class="pulse-dot"></span>
+            <span>Déploiement National • Stades de Ligue 1 en France</span>
+          </div>
+          <h1 class="hero-title">La surveillance aérienne intelligente des enceintes de football professionnel.</h1>
+          <p class="hero-subtitle">
+            O.R.I.O.N déploie une couverture aérienne autonome reliée directement à votre PC Sécurité pour anticiper les mouvements en tribunes, guider vos stadiers et protéger votre club contre les sanctions disciplinaires.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-cta-white" data-open-modal="Offre Renforcée (12h)">
+              Planifier un déploiement
+            </button>
+            <a href="#architecture" class="btn-outline-white">
+              Explorer l'architecture au défilement
+            </a>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="kpi-item">
+              <strong>Agréé CNAPS</strong>
+              <span>Cadre légal Art. L.612-14 CSI</span>
+            </div>
+            <div class="kpi-item">
+              <strong>Scénarios DGAC STS</strong>
+              <span>Opérations certifiées en zone peuplée</span>
+            </div>
+            <div class="kpi-item">
+              <strong>RGPD &amp; Loi Août 2026</strong>
+              <span>IA d'alerte sans reconnaissance faciale</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visualisation Radar Tactique Interactif sur Canvas -->
+        <div class="radar-card">
+          <div class="radar-header">
+            <span>Télémétrie Tactique En Direct</span>
+            <span id="radar-status-code">MODE // IA-01</span>
+          </div>
+
+          <div class="radar-tabs" role="tablist" aria-label="Modes du radar tactique">
+            <button type="button" class="radar-tab active" data-radar-mode="ia">Vue Aérienne &amp; IA</button>
+            <button type="button" class="radar-tab" data-radar-mode="laser">Faisceau / Laser</button>
+            <button type="button" class="radar-tab" data-radar-mode="pc">Liaison PC Sécurité</button>
+          </div>
+
+          <div class="radar-viewport">
+            <canvas id="radar-canvas" aria-label="Animation radar tactique O.R.I.O.N"></canvas>
+          </div>
+
+          <div class="radar-caption">
+            <div class="radar-caption-title" id="radar-caption-title">Détection des flux et anomalies en &lt; 3 s</div>
+            <div class="radar-caption-desc" id="radar-caption-desc">
+              Analyse continue des mouvements en tribunes et des départs pyrotechniques sans reconnaissance faciale.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ARCHITECTURE TECHNIQUE EN SCROLL SCRUBBING (500vh + STICKY)
+         ====================================================================== -->
+    <section class="scrollytelling-section" id="architecture" aria-label="Architecture Technique du drone O.R.I.O.N">
+      <div class="sticky-stage">
+
+        <!-- Rendu haute définition du drone professionnel sur Canvas -->
+        <canvas id="drone-canvas" aria-label="Modèle haute définition du drone quadricoptère O.R.I.O.N"></canvas>
+
+        <!-- Lecteur vidéo local piloté image par image au scroll (video.mp4) -->
+        <video
+          id="drone-video"
+          src="video.mp4"
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Vidéo de présentation des dispositifs du drone O.R.I.O.N"
+        ></video>
+
+        <div class="stage-vignette"></div>
+
+        <div class="stage-top-banner">
+          <div class="stage-heading">
+            <span>Architecture Technique Embarquée</span>
+            <h2>Quatre dispositifs complémentaires sur un vecteur sécurisé</h2>
+          </div>
+
+          <div class="video-loader-box">
+            <span class="video-status-dot"></span>
+            <span id="video-source-status">Rendu Studio HD</span>
+            <label class="video-upload-label" for="video-file-input">Charger video.mp4</label>
+            <input type="file" id="video-file-input" accept="video/mp4,video/webm,video/*" hidden />
+            <button type="button" class="video-reset-btn" id="video-reset-btn">Rendu HD</button>
+          </div>
+        </div>
+
+        <!-- Les 4 encarts explicatifs clairs et accessibles -->
+        <div class="annotations-layer">
+          <article class="callout" data-step="0" data-start="0.06" data-end="0.26">
+            <span class="callout-index">01 — Sécurité Passive</span>
+            <h3 class="callout-title">Parachute de Secours</h3>
+            <p class="callout-desc">
+              Un double parachute automatique intégré sur le dessus du drone. En cas de problème technique en vol, il s'ouvre instantanément pour freiner la descente et garantir la sécurité totale du public en dessous.
+            </p>
+          </article>
+
+          <article class="callout" data-step="1" data-start="0.30" data-end="0.50">
+            <span class="callout-index">02 — Détection &amp; Analyse</span>
+            <h3 class="callout-title">Caméra &amp; Vision Intelligente</h3>
+            <p class="callout-desc">
+              Une double caméra stabilisée qui combine un zoom haute définition et une vision thermique. Elle repère les départs de mouvements ou les fumées même dans le noir, et prévient automatiquement les équipes au sol.
+            </p>
+          </article>
+
+          <article class="callout" data-step="2" data-start="0.54" data-end="0.72">
+            <span class="callout-index">03 — Guidage Diurne</span>
+            <h3 class="callout-title">Laser de Repérage Jour</h3>
+            <p class="callout-desc">
+              Un pointeur lumineux visible en plein jour. Il permet d'indiquer aux agents de sécurité l'endroit exact d'un incident dans la foule, pour qu'ils interviennent vite et au bon endroit sans perdre de temps.
+            </p>
+          </article>
+
+          <article class="callout" data-step="3" data-start="0.75" data-end="0.93">
+            <span class="callout-index">04 — Dissuasion Nocturne</span>
+            <h3 class="callout-title">Projecteur Nuit</h3>
+            <p class="callout-desc">
+              Un éclairage puissant qui s'allume instantanément sur une zone sombre ou un accès difficile. Il dissipe l'obscurité pour dissuader les comportements à risque et sécuriser le déplacement des spectateurs et des agents.
+            </p>
+          </article>
+        </div>
+
+        <div class="scroll-hint" id="scroll-hint">
+          <span>Faites défiler pour inspecter chaque module</span>
+          <span class="scroll-hint-bar"></span>
+        </div>
+
+        <!-- Barre de progression fine en bas -->
+        <div class="stage-progress-track" aria-hidden="true">
+          <div class="stage-progress-bar" id="stage-progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. DIAGNOSTIC DE VULNÉRABILITÉ OPÉRATIONNELLE — CLUBS DE LIGUE 1 FRANCE
+         ====================================================================== -->
+    <section class="section-soft" id="diagnostic">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Audit Opérationnel Ligue 1 • France</span>
+          <h2 class="section-title">Diagnostic de vulnérabilité opérationnelle</h2>
+          <p class="section-lead">
+            Sélectionnez le profil d'affiche de votre club de Ligue 1 et la configuration de votre stade pour visualiser les quatre boucliers de protection activés par O.R.I.O.N face aux enjeux de la Commission de Discipline de la LFP.
+          </p>
+        </div>
+
+        <div class="diagnostic-layout">
+          <div class="diag-controls-card">
+            <div class="diag-step-group">
+              <span class="diag-step-label">1. Profil de rencontre Ligue 1 (France)</span>
+              <div class="choice-pills" id="diag-event-choices">
+                <button type="button" class="choice-pill selected" data-event="standard">
+                  <span>Affiche Ligue 1 — Affluence Standard</span>
+                  <span class="choice-pill-indicator"></span>
+                </button>
+                <button type="button" class="choice-pill" data-event="derby">
+                  <span>Derby / Classique — Risque Élevé DNLH</span>
+                  <span class="choice-pill-indicator"></span>
+                </button>
+                <button type="button" class="choice-pill" data-event="europe">
+                  <span>Choc Haut de Tableau / Coupe d'Europe</span>
+                  <span class="choice-pill-indicator"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="diag-step-group">
+              <span class="diag-step-label">2. Configuration de l'enceinte</span>
+              <div class="choice-pills" id="diag-zone-choices">
+                <button type="button" class="choice-pill selected" data-zone="tribunes">
+                  <span>Tribunes denses</span>
+                  <span class="choice-pill-indicator"></span>
+                </button>
+                <button type="button" class="choice-pill" data-zone="abords">
+                  <span>Abords &amp; accès extérieurs</span>
+                  <span class="choice-pill-indicator"></span>
+                </button>
+                <button type="button" class="choice-pill" data-zone="ombres">
+                  <span>Zones peu éclairées / angles morts</span>
+                  <span class="choice-pill-indicator"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shields-grid" id="shields-grid">
+            <article class="shield-card is-priority" data-shield="disciplinaire">
+              <span class="shield-badge">Priorité Active</span>
+              <h3>Bouclier Disciplinaire LFP</h3>
+              <p id="desc-disciplinaire">
+                Prévention des amendes pour engins pyrotechniques, fermetures partielles de tribunes et matchs à huis clos prononcés par la Commission de Discipline de la LFP.
+              </p>
+            </article>
+
+            <article class="shield-card" data-shield="juridique">
+              <span class="shield-badge">Protection Renforcée</span>
+              <h3>Bouclier Juridique &amp; Preuve</h3>
+              <p id="desc-juridique">
+                Séquences vidéo haute définition horodatées démontrant la diligence du club de Ligue 1 auprès des délégués LFP, de la préfecture et des autorités judiciaires.
+              </p>
+            </article>
+
+            <article class="shield-card is-priority" data-shield="operationnel">
+              <span class="shield-badge">Priorité Active</span>
+              <h3>Bouclier Opérationnel Stadiers</h3>
+              <p id="desc-operationnel">
+                Guidage instantané par laser de jour ou faisceau lumineux de nuit des stadiers déjà déployés en tribune, accélérant la levée de doute sans surcoût d'effectif.
+              </p>
+            </article>
+
+            <article class="shield-card" data-shield="billetterie">
+              <span class="shield-badge">Protection Renforcée</span>
+              <h3>Bouclier Billetterie &amp; Diffuseurs</h3>
+              <p id="desc-billetterie">
+                Préservation des recettes guichets et hospitalités VIP en évitant les sanctions de huis clos tout en garantissant une ambiance sécurisée pour les supporters et diffuseurs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. OFFRES & TARIFS (Fond Blanc #FFFFFF)
+         ====================================================================== -->
+    <section class="section-white" id="offres">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Formules Clés en Main</span>
+          <h2 class="section-title">Offres &amp; tarifs de déploiement</h2>
+          <p class="section-lead">
+            Des dispositifs dimensionnés selon la durée de mobilisation autour du match et le classement de risque DNLH de votre rencontre.
+          </p>
+        </div>
+
+        <div class="billing-toggle-wrap" role="group" aria-label="Mode de facturation">
+          <button type="button" class="billing-btn active" data-billing="ponctuel">Prestation Ponctuelle</button>
+          <button type="button" class="billing-btn" data-billing="abonnement">Abonnement Saison (Dégressif)</button>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Offre 1 : 6h -->
+          <article class="price-card">
+            <div>
+              <span class="price-duration">6h sur site</span>
+              <h3>Offre Essentielle</h3>
+              <p class="price-sub">Couverture complète ouverture des portes, match de Ligue 1 et évacuation.</p>
+              <div class="price-amount">
+                <div class="price-value" data-ponctuel="10 000 €" data-abonnement="10 000 €">10 000 €</div>
+                <span class="price-unit" data-unit-ponctuel="HT / match ponctuel" data-unit-abonnement="HT / match (tarif fixe saison)">
+                  HT / match ponctuel
+                </span>
+              </div>
+              <ul class="price-features">
+                <li><span class="check-mark">✓</span><span>Van régie mobile &amp; équipage certifié DGAC / CNAPS</span></li>
+                <li><span class="check-mark">✓</span><span>Relais continu de drones avec double parachute</span></li>
+                <li><span class="check-mark">✓</span><span>Retour vidéo chiffré en direct au PC Sécurité du stade</span></li>
+                <li><span class="check-mark">✓</span><span>Guidage laser jour &amp; projecteur nuit</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-navy-full" data-open-modal="Offre Essentielle (6h)">
+              Réserver l'Offre Essentielle
+            </button>
+          </article>
+
+          <!-- Offre 2 : 12h (Mise en avant) -->
+          <article class="price-card featured">
+            <div>
+              <span class="price-duration">12h sur site • Recommandée</span>
+              <h3>Offre Renforcée</h3>
+              <p class="price-sub">Conçue pour les derbys, classiques et matchs classés à risque DNLH.</p>
+              <div class="price-amount">
+                <div class="price-value" data-ponctuel="17 000 €" data-abonnement="14 000 €">17 000 €</div>
+                <span class="price-unit" data-unit-ponctuel="HT / match ponctuel" data-unit-abonnement="HT / match (engagement saison)">
+                  HT / match ponctuel
+                </span>
+              </div>
+              <ul class="price-features">
+                <li><span class="check-mark">✓</span><span>Surveillance étendue des parvis, parcages &amp; accès</span></li>
+                <li><span class="check-mark">✓</span><span>Double opérateur IA &amp; télépilotage dédié</span></li>
+                <li><span class="check-mark">✓</span><span>Liaison redondée 5G multi-opérateurs + satellite</span></li>
+                <li><span class="check-mark">✓</span><span>Main courante numérique &amp; dossier post-match LFP</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-navy-full" data-open-modal="Offre Renforcée (12h)">
+              Réserver l'Offre Renforcée
+            </button>
+          </article>
+
+          <!-- Offre 3 : 24h -->
+          <article class="price-card">
+            <div>
+              <span class="price-duration">24h continues</span>
+              <h3>Offre Intégrale</h3>
+              <p class="price-sub">Protection continue veille de match, journée d'affiche et sécurisation nocturne.</p>
+              <div class="price-amount">
+                <div class="price-value" data-ponctuel="28 000 €" data-abonnement="20 000 €">28 000 €</div>
+                <span class="price-unit" data-unit-ponctuel="HT / déploiement 24h" data-unit-abonnement="HT / match (engagement saison)">
+                  HT / déploiement 24h
+                </span>
+              </div>
+              <ul class="price-features">
+                <li><span class="check-mark">✓</span><span>Rotation d'équipes sur 24 heures consécutives</span></li>
+                <li><span class="check-mark">✓</span><span>Couverture thermique nocturne contre les intrusions</span></li>
+                <li><span class="check-mark">✓</span><span>Interconnexion directe avec le dispositif préfectoral</span></li>
+                <li><span class="check-mark">✓</span><span>Démarches préfectorales &amp; autorisations DGAC incluses</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn-navy-full" data-open-modal="Offre Intégrale (24h)">
+              Réserver l'Offre Intégrale
+            </button>
+          </article>
+        </div>
+
+        <div class="included-banner">
+          <div>
+            <strong>Régie mobile tout-inclus :</strong> Télépilotes certifiés DGAC, agents agréés CNAPS, liaison directe avec votre PC Sécurité et gestion complète des autorisations aériennes.
+          </div>
+          <div>
+            <strong>Garantie Météo / NOTAM :</strong> En cas d'interdiction de vol, bascule immédiate de notre van en poste d'analyse IA connecté à vos caméras fixes.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONFORMITÉ, SÉCURITÉ & RSE (Fond Noir Pur #000000)
+         ====================================================================== -->
+    <section class="section-black" id="conformite">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Cadre Légal &amp; Éthique</span>
+          <h2 class="section-title">Conformité, sécurité &amp; engagement RSE</h2>
+          <p class="section-lead">
+            Chaque déploiement O.R.I.O.N s'inscrit dans le strict respect du Code de la sécurité intérieure, de la réglementation aérienne française et de la protection des libertés individuelles.
+          </p>
+        </div>
+
+        <div class="compliance-grid">
+          <article class="compliance-card">
+            <span class="compliance-num">Pilier 01 // Article L.612-14 CSI &amp; DGAC</span>
+            <h3>Agréments CNAPS &amp; Scénarios Standards DGAC</h3>
+            <p>
+              Nos missions respectent strictement l'article L.612-14 du Code de la sécurité intérieure avec des agents titulaires de la carte professionnelle CNAPS et des télépilotes certifiés DGAC opérant sous scénarios standards européens (STS) avec balise de signalement électronique active.
+            </p>
+          </article>
+
+          <article class="compliance-card">
+            <span class="compliance-num">Pilier 02 // Sécurité Physique &amp; Éthique</span>
+            <h3>Parachute homologué &amp; abandon de tout marquage physique</h3>
+            <p>
+              Chaque appareil intègre un double parachute de secours à déclenchement rapide garantissant l'innocuité du survol. Par choix éthique et environnemental, O.R.I.O.N exclut tout largage ou marquage physique sur les spectateurs au profit exclusif du repérage lumineux non intrusif.
+            </p>
+          </article>
+
+          <article class="compliance-card">
+            <span class="compliance-num">Pilier 03 // Libertés Publiques</span>
+            <h3>Conformité RGPD &amp; Loi Août 2026 sans reconnaissance faciale</h3>
+            <p>
+              Aucune reconnaissance faciale ni identification biométrique n'est effectuée. L'algorithme détecte uniquement des situations à risque (mouvements de foule, départs pyrotechniques) soumises à la validation humaine systématique d'un opérateur habilité.
+            </p>
+          </article>
+
+          <article class="compliance-card">
+            <span class="compliance-num">Pilier 04 // Sobriété &amp; Durabilité</span>
+            <h3>Éco-conception &amp; gestion responsable des batteries</h3>
+            <p>
+              Flotte 100 % électrique à faible empreinte sonore, rechargée sur station haute performance avec suivi de cycle des cellules Lithium et filière de recyclage agréée en fin de vie.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       7. FOOTER SOBRE BLEU MARINE (Sans lien Secteurs)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand-logo">
+          <svg width="32" height="32" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1" y="1" width="42" height="42" rx="11" fill="#0B1F3A" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.2"/>
+            <ellipse cx="22" cy="23" rx="16" ry="6.5" transform="rotate(-18 22 23)" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="22" cy="23" r="3.2" fill="#FFFFFF"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">O.R.I.O.N</span>
+            <span class="brand-sub">Outil de Reconnaissance, d'Identification et d'Orientation Numérique</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-cta-white" data-open-modal="Offre Renforcée (12h)">
+          Contacter nos équipes en France
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 O.R.I.O.N France — Tous droits réservés.</span>
+        <span>Conformité Art. L.612-14 CSI • CNAPS • DGAC STS • RGPD • Loi Août 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       8. MODALE INTERACTIVE DE DEMANDE DE DÉPLOIEMENT PAR RÉGION EN FRANCE
+       ======================================================================== -->
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Fermer la fenêtre">×</button>
+
+      <div id="modal-form-view">
+        <h3 id="modal-title">Demander un déploiement O.R.I.O.N</h3>
+        <p>Sélectionnez votre région en France et votre configuration de match. Notre direction des opérations vous recontacte sous 24h ouvrées.</p>
+
+        <form id="deployment-form">
+          <div class="form-group">
+            <label for="region-select">Région d'intervention en France</label>
+            <select id="region-select" class="form-control" required>
+              <option value="Île-de-France">Île-de-France</option>
+              <option value="Auvergne-Rhône-Alpes">Auvergne-Rhône-Alpes</option>
+              <option value="Nouvelle-Aquitaine">Nouvelle-Aquitaine</option>
+              <option value="Occitanie">Occitanie</option>
+              <option value="Provence-Alpes-Côte d'Azur">Provence-Alpes-Côte d'Azur</option>
+              <option value="Hauts-de-France">Hauts-de-France</option>
+              <option value="Grand Est">Grand Est</option>
+              <option value="Pays de la Loire">Pays de la Loire</option>
+              <option value="Bretagne">Bretagne</option>
+              <option value="Normandie">Normandie</option>
+              <option value="Bourgogne-Franche-Comté">Bourgogne-Franche-Comté</option>
+              <option value="Centre-Val de Loire">Centre-Val de Loire</option>
+              <option value="Corse">Corse</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="event-type-select">Configuration de rencontre Ligue 1</label>
+            <select id="event-type-select" class="form-control" required>
+              <option value="Affiche Ligue 1 — Affluence Standard">Affiche Ligue 1 — Affluence Standard</option>
+              <option value="Derby / Classique — Risque Élevé DNLH">Derby / Classique — Risque Élevé DNLH</option>
+              <option value="Choc Haut de Tableau / Coupe d'Europe">Choc Haut de Tableau / Coupe d'Europe</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="offer-select">Formule souhaitée</label>
+            <select id="offer-select" class="form-control" required>
+              <option value="Offre Essentielle (6h)">Offre Essentielle (6h sur site — 10 000 € HT)</option>
+              <option value="Offre Renforcée (12h)">Offre Renforcée (12h — 17 000 € / 14 000 € HT)</option>
+              <option value="Offre Intégrale (24h)">Offre Intégrale (24h — 28 000 € / 20 000 € HT)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="org-input">Club de Ligue 1 &amp; Email professionnel</label>
+            <input type="email" id="org-input" class="form-control" placeholder="direction.securite@club-ligue1.fr" required />
+          </div>
+
+          <button type="submit" class="btn-cta-white" style="width: 100%; margin-top: 0.5rem;">
+            Envoyer la demande de déploiement
+          </button>
+        </form>
+      </div>
+
+      <div class="modal-confirmation" id="modal-confirmation-view">
+        <div class="confirm-check">✓</div>
+        <h3>Demande enregistrée</h3>
+        <p id="confirmation-summary" style="margin-top: 0.5rem; margin-bottom: 1.5rem;"></p>
+        <button type="button" class="btn-cta-white" id="modal-done-btn">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       9. SCRIPTS INTERACTIFS (Radar Canvas, Scroll Scrubbing, Diagnostic L1, Tarifs, Modale)
+       ======================================================================== -->
+  <script>
+    (() => {
+      // ======================================================================
+      // A. RADAR TACTIQUE INTERACTIF SUR CANVAS (HERO)
+      // ======================================================================
+      const radarCanvas = document.getElementById("radar-canvas");
+      const rCtx = radarCanvas.getContext("2d");
+      const radarTabs = document.querySelectorAll(".radar-tab");
+      const radarStatusCode = document.getElementById("radar-status-code");
+      const radarCaptionTitle = document.getElementById("radar-caption-title");
+      const radarCaptionDesc = document.getElementById("radar-caption-desc");
+
+      let activeRadarMode = "ia";
+      let radarAngle = 0;
+
+      const radarInfo = {
+        ia: {
+          code: "MODE // IA-01",
+          title: "Détection des flux et anomalies en < 3 s",
+          desc: "Analyse continue des mouvements en tribunes et des départs pyrotechniques sans reconnaissance faciale."
+        },
+        laser: {
+          code: "MODE // GUIDAGE-02",
+          title: "Guidage précis des stadiers en tribune",
+          desc: "Pointeur laser visible de jour et faisceau lumineux de nuit pour orienter les équipes au sol sans délai."
+        },
+        pc: {
+          code: "MODE // LIAISON-03",
+          title: "Transmission chiffrée temps réel au PC Sécurité",
+          desc: "Flux vidéo et alertes déportés directement sur l'écran du directeur de sécurité via lien 5G/satellite."
+        }
+      };
+
+      radarTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeRadarMode = tab.dataset.radarMode;
+          radarTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          radarStatusCode.textContent = radarInfo[activeRadarMode].code;
+          radarCaptionTitle.textContent = radarInfo[activeRadarMode].title;
+          radarCaptionDesc.textContent = radarInfo[activeRadarMode].desc;
+        });
+      });
+
+      function resizeRadarCanvas() {
+        const rect = radarCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        radarCanvas.width = Math.max(240, Math.floor(rect.width * dpr));
+        radarCanvas.height = Math.max(240, Math.floor(rect.height * dpr));
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeRadarCanvas();
+      window.addEventListener("resize", resizeRadarCanvas, { passive: true });
+
+      function drawRadar(timestamp) {
+        const size = radarCanvas.parentElement.clientWidth || 320;
+        const cx = size / 2;
+        const cy = size / 2;
+        const maxR = size * 0.42;
+
+        rCtx.clearRect(0, 0, size, size);
+
+        // Fond bleu marine profond
+        const bg = rCtx.createRadialGradient(cx, cy, 8, cx, cy, size * 0.52);
+        bg.addColorStop(0, "#0B1F3A");
+        bg.addColorStop(0.7, "#071120");
+        bg.addColorStop(1, "#000000");
+        rCtx.fillStyle = bg;
+        rCtx.fillRect(0, 0, size, size);
+
+        // Cercles concentriques & axes
+        rCtx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        rCtx.lineWidth = 1;
+        [1, 0.7, 0.4].forEach((ratio, idx) => {
+          rCtx.save();
+          if (idx === 1) rCtx.setLineDash([4, 4]);
+          rCtx.beginPath();
+          rCtx.arc(cx, cy, maxR * ratio, 0, Math.PI * 2);
+          rCtx.stroke();
+          rCtx.restore();
+        });
+
+        rCtx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+        rCtx.beginPath();
+        rCtx.moveTo(cx - maxR, cy);
+        rCtx.lineTo(cx + maxR, cy);
+        rCtx.moveTo(cx, cy - maxR);
+        rCtx.lineTo(cx, cy + maxR);
+        rCtx.stroke();
+
+        // Tracé schématique d'un stade de Ligue 1 (tribunes + pelouse)
+        const stdW = maxR * 1.15;
+        const stdH = maxR * 0.86;
+        rCtx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        rCtx.lineWidth = 1.5;
+        rCtx.beginPath();
+        rCtx.roundRect(cx - stdW / 2, cy - stdH / 2, stdW, stdH, 28);
+        rCtx.stroke();
+
+        rCtx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        rCtx.lineWidth = 1;
+        rCtx.beginPath();
+        rCtx.roundRect(cx - stdW * 0.34, cy - stdH * 0.32, stdW * 0.68, stdH * 0.64, 10);
+        rCtx.stroke();
+
+        // Balayage radar rotatif
+        radarAngle = (timestamp * 0.0012) % (Math.PI * 2);
+        rCtx.save();
+        rCtx.translate(cx, cy);
+        rCtx.rotate(radarAngle);
+        const sweepGrad = rCtx.createLinearGradient(0, 0, maxR * 0.85, maxR * 0.45);
+        sweepGrad.addColorStop(0, "rgba(255, 255, 255, 0.24)");
+        sweepGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        rCtx.fillStyle = sweepGrad;
+        rCtx.beginPath();
+        rCtx.moveTo(0, 0);
+        rCtx.arc(0, 0, maxR, -0.55, 0);
+        rCtx.closePath();
+        rCtx.fill();
+
+        rCtx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+        rCtx.lineWidth = 1.5;
+        rCtx.beginPath();
+        rCtx.moveTo(0, 0);
+        rCtx.lineTo(maxR, 0);
+        rCtx.stroke();
+        rCtx.restore();
+
+        // Calques tactiques selon l'onglet actif
+        const pulse = 0.5 + 0.5 * Math.sin(timestamp * 0.005);
+
+        if (activeRadarMode === "ia") {
+          const tx = cx + stdW * 0.34;
+          const ty = cy - stdH * 0.34;
+          rCtx.strokeStyle = "#FFFFFF";
+          rCtx.lineWidth = 1.4;
+          rCtx.setLineDash([3, 2]);
+          rCtx.beginPath();
+          rCtx.arc(tx, ty, 11 + pulse * 4, 0, Math.PI * 2);
+          rCtx.stroke();
+          rCtx.setLineDash([]);
+
+          rCtx.fillStyle = "#FFFFFF";
+          rCtx.beginPath();
+          rCtx.arc(tx, ty, 3.5, 0, Math.PI * 2);
+          rCtx.fill();
+
+          rCtx.fillStyle = "#0B1F3A";
+          rCtx.strokeStyle = "rgba(255,255,255,0.65)";
+          rCtx.beginPath();
+          rCtx.roundRect(tx - 16, ty - 28, 66, 17, 4);
+          rCtx.fill();
+          rCtx.stroke();
+
+          rCtx.fillStyle = "#FFFFFF";
+          rCtx.font = "bold 9px monospace";
+          rCtx.fillText("ALERTE IA", tx - 10, ty - 16);
+        } else if (activeRadarMode === "laser") {
+          const lx = cx + stdW * 0.36;
+          const ly = cy - stdH * 0.32;
+          rCtx.fillStyle = "rgba(255, 255, 255, 0.16)";
+          rCtx.beginPath();
+          rCtx.moveTo(cx, cy);
+          rCtx.lineTo(lx - 10, ly - 10);
+          rCtx.lineTo(lx + 12, ly + 8);
+          rCtx.closePath();
+          rCtx.fill();
+
+          rCtx.strokeStyle = "#FFFFFF";
+          rCtx.lineWidth = 2;
+          rCtx.setLineDash([5, 3]);
+          rCtx.beginPath();
+          rCtx.moveTo(cx, cy);
+          rCtx.lineTo(lx, ly);
+          rCtx.stroke();
+          rCtx.setLineDash([]);
+
+          rCtx.strokeStyle = "#FFFFFF";
+          rCtx.beginPath();
+          rCtx.arc(lx, ly, 7 + pulse * 3, 0, Math.PI * 2);
+          rCtx.stroke();
+          rCtx.fillStyle = "#FFFFFF";
+          rCtx.beginPath();
+          rCtx.arc(lx, ly, 3, 0, Math.PI * 2);
+          rCtx.fill();
+        } else if (activeRadarMode === "pc") {
+          const px = cx - maxR * 0.72;
+          const py = cy - maxR * 0.72;
+          rCtx.strokeStyle = "#FFFFFF";
+          rCtx.lineWidth = 1.6;
+          rCtx.setLineDash([4, 4]);
+          rCtx.beginPath();
+          rCtx.moveTo(cx, cy);
+          rCtx.lineTo(px + 24, py + 12);
+          rCtx.stroke();
+          rCtx.setLineDash([]);
+
+          rCtx.fillStyle = "#FFFFFF";
+          rCtx.beginPath();
+          rCtx.roundRect(px - 10, py - 4, 62, 22, 6);
+          rCtx.fill();
+
+          rCtx.fillStyle = "#071120";
+          rCtx.font = "bold 9px monospace";
+          rCtx.fillText("PC SÉCU", px, py + 10);
+
+          const packetT = (timestamp * 0.0015) % 1;
+          const pktX = cx + (px + 24 - cx) * packetT;
+          const pktY = cy + (py + 12 - cy) * packetT;
+          rCtx.fillStyle = "#FFFFFF";
+          rCtx.beginPath();
+          rCtx.arc(pktX, pktY, 3.5, 0, Math.PI * 2);
+          rCtx.fill();
+        }
+
+        // Vecteur drone central O.R.I.O.N
+        rCtx.fillStyle = "#071120";
+        rCtx.strokeStyle = "#FFFFFF";
+        rCtx.lineWidth = 2;
+        rCtx.beginPath();
+        rCtx.arc(cx, cy, 8, 0, Math.PI * 2);
+        rCtx.fill();
+        rCtx.stroke();
+
+        rCtx.fillStyle = "#FFFFFF";
+        rCtx.beginPath();
+        rCtx.arc(cx, cy, 3, 0, Math.PI * 2);
+        rCtx.fill();
+
+        requestAnimationFrame(drawRadar);
+      }
+
+      requestAnimationFrame(drawRadar);
+
+      // ======================================================================
+      // B. SCROLL SCRUBBING ARCHITECTURE TECHNIQUE (500vh + STICKY + LERP)
+      // ======================================================================
+      const archSection = document.getElementById("architecture");
+      const canvas = document.getElementById("drone-canvas");
+      const ctx = canvas.getContext("2d");
+      const video = document.getElementById("drone-video");
+      const progressBar = document.getElementById("stage-progress-bar");
+      const scrollHint = document.getElementById("scroll-hint");
+      const callouts = Array.from(document.querySelectorAll(".callout"));
+
+      const fileInput = document.getElementById("video-file-input");
+      const resetBtn = document.getElementById("video-reset-btn");
+      const statusText = document.getElementById("video-source-status");
+
+      const LERP_FACTOR = 0.09;
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let useVideoMode = false;
+      let videoDuration = 0;
+      let isVideoReady = false;
+      let needsCanvasRedraw = true;
+
+      video.pause();
+
+      video.addEventListener("loadedmetadata", () => {
+        if (video.duration && !Number.isNaN(video.duration)) {
+          videoDuration = video.duration;
+          isVideoReady = true;
+          useVideoMode = true;
+          canvas.style.display = "none";
+          video.style.display = "block";
+          statusText.textContent = "Vidéo synchronisée (video.mp4)";
+          resetBtn.style.display = "inline-block";
+        }
+      });
+
+      video.addEventListener("error", () => {
+        useVideoMode = false;
+        video.style.display = "none";
+        canvas.style.display = "block";
+        statusText.textContent = "Rendu Studio HD";
+        needsCanvasRedraw = true;
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        video.src = url;
+        video.load();
+        video.pause();
+        statusText.textContent = file.name;
+      });
+
+      resetBtn.addEventListener("click", () => {
+        useVideoMode = false;
+        video.pause();
+        video.style.display = "none";
+        canvas.style.display = "block";
+        statusText.textContent = "Rendu Studio HD";
+        resetBtn.style.display = "none";
+        fileInput.value = "";
+        needsCanvasRedraw = true;
+      });
+
+      const unlockTouch = () => {
+        if (useVideoMode) {
+          video.play().then(() => video.pause()).catch(() => {});
+        }
+        window.removeEventListener("touchstart", unlockTouch);
+      };
+      window.addEventListener("touchstart", unlockTouch, { passive: true });
+
+      let cWidth = 0;
+      let cHeight = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cWidth = window.innerWidth;
+        cHeight = window.innerHeight;
+        canvas.width = Math.floor(cWidth * dpr);
+        canvas.height = Math.floor(cHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        needsCanvasRedraw = true;
+      }
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        updateScrollTarget();
+      }, { passive: true });
+
+      resizeCanvas();
+
+      function updateScrollTarget() {
+        const rect = archSection.getBoundingClientRect();
+        const scrollable = rect.height - window.innerHeight;
+        if (scrollable <= 0) {
+          targetProgress = 0;
+          return;
+        }
+        const scrolled = -rect.top;
+        targetProgress = Math.min(1, Math.max(0, scrolled / scrollable));
+      }
+
+      window.addEventListener("scroll", updateScrollTarget, { passive: true });
+
+      function updateCallouts(progress) {
+        if (progress > 0.03) {
+          scrollHint.classList.add("is-hidden");
+        } else {
+          scrollHint.classList.remove("is-hidden");
+        }
+
+        for (const el of callouts) {
+          const start = parseFloat(el.dataset.start);
+          const end = parseFloat(el.dataset.end);
+          const visible = progress >= start && progress <= end;
+          el.classList.toggle("is-visible", visible);
+        }
+      }
+
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      };
+
+      let carbonPattern = null;
+      function getCarbonPattern() {
+        if (carbonPattern) return carbonPattern;
+        const p = document.createElement("canvas");
+        p.width = 12;
+        p.height = 12;
+        const pc = p.getContext("2d");
+        pc.fillStyle = "#091526";
+        pc.fillRect(0, 0, 12, 12);
+        pc.fillStyle = "#122645";
+        pc.fillRect(0, 0, 6, 3);
+        pc.fillRect(6, 3, 6, 3);
+        pc.fillRect(3, 6, 6, 3);
+        pc.fillRect(9, 9, 3, 3);
+        pc.fillRect(0, 9, 3, 3);
+        pc.fillStyle = "rgba(255,255,255,0.06)";
+        pc.fillRect(0, 0, 6, 1);
+        pc.fillRect(6, 3, 6, 1);
+        carbonPattern = ctx.createPattern(p, "repeat");
+        return carbonPattern;
+      }
+
+      function roundedRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function renderDroneFrame(t) {
+        ctx.clearRect(0, 0, cWidth, cHeight);
+
+        const bgGrad = ctx.createRadialGradient(
+          cWidth * 0.5, cHeight * 0.48, 20,
+          cWidth * 0.5, cHeight * 0.5, Math.max(cWidth, cHeight) * 0.72
+        );
+        bgGrad.addColorStop(0, "#0B1F3A");
+        bgGrad.addColorStop(0.52, "#071120");
+        bgGrad.addColorStop(1, "#000000");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, cWidth, cHeight);
+
+        const rimGrad = ctx.createRadialGradient(
+          cWidth * 0.5, cHeight * 0.14, 10,
+          cWidth * 0.5, cHeight * 0.2, cWidth * 0.55
+        );
+        rimGrad.addColorStop(0, "rgba(255, 255, 255, 0.11)");
+        rimGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = rimGrad;
+        ctx.fillRect(0, 0, cWidth, cHeight);
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+        ctx.lineWidth = 1;
+        const horizonY = cHeight * 0.79;
+        for (let i = -8; i <= 8; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cWidth * 0.5 + i * 70, horizonY);
+          ctx.lineTo(cWidth * 0.5 + i * 260, cHeight);
+          ctx.stroke();
+        }
+        for (let j = 1; j <= 4; j++) {
+          const yLine = horizonY + Math.pow(j / 4, 1.7) * (cHeight - horizonY);
+          ctx.beginPath();
+          ctx.moveTo(0, yLine);
+          ctx.lineTo(cWidth, yLine);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        const wParachute = smoothstep(0.03, 0.11, t) * (1 - smoothstep(0.24, 0.31, t));
+        const wCamera    = smoothstep(0.27, 0.34, t) * (1 - smoothstep(0.48, 0.54, t));
+        const wLaser     = smoothstep(0.51, 0.57, t) * (1 - smoothstep(0.70, 0.75, t));
+        const wSpotlight = smoothstep(0.73, 0.78, t) * (1 - smoothstep(0.91, 0.97, t));
+
+        const baseScale = Math.min(cWidth / 960, cHeight / 640);
+        const zoom =
+          1.0 +
+          wParachute * 0.72 +
+          wCamera * 0.95 +
+          wLaser * 1.15 +
+          wSpotlight * 1.12;
+
+        const focusX = wLaser * 82 + wSpotlight * -84;
+        const focusY = wParachute * 84 + wCamera * -58 + wLaser * -48 + wSpotlight * -48;
+
+        const hoverY = Math.sin(t * Math.PI * 6) * 5;
+        const rotorPhase = t * Math.PI * 28;
+
+        ctx.save();
+        ctx.translate(cWidth * 0.5, cHeight * 0.52 + hoverY);
+        ctx.scale(baseScale * zoom, baseScale * zoom);
+        ctx.translate(focusX, focusY);
+
+        const carbon = getCarbonPattern();
+
+        // Bras arrière & moteurs arrière
+        [-1, 1].forEach((dir) => {
+          ctx.save();
+          ctx.strokeStyle = "#0F223D";
+          ctx.lineWidth = 11;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(dir * 52, -16);
+          ctx.lineTo(dir * 235, -36);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(255,255,255,0.16)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(dir * 56, -20);
+          ctx.lineTo(dir * 232, -40);
+          ctx.stroke();
+
+          ctx.fillStyle = "#071120";
+          roundedRect(ctx, dir * 235 - 14, -54, 28, 34, 5);
+          ctx.fill();
+
+          const bladeW = 92 * (0.45 + 0.55 * Math.abs(Math.cos(rotorPhase + dir)));
+          const rGrad = ctx.createLinearGradient(dir * 235 - bladeW, -56, dir * 235 + bladeW, -56);
+          rGrad.addColorStop(0, "rgba(255,255,255,0.02)");
+          rGrad.addColorStop(0.5, "rgba(255,255,255,0.32)");
+          rGrad.addColorStop(1, "rgba(255,255,255,0.02)");
+          ctx.fillStyle = rGrad;
+          ctx.beginPath();
+          ctx.ellipse(dir * 235, -57, bladeW, 3.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Train d'atterrissage inférieur
+        ctx.strokeStyle = "#16325B";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+        [-1, 1].forEach((dir) => {
+          ctx.beginPath();
+          ctx.moveTo(dir * 38, 42);
+          ctx.lineTo(dir * 48, 92);
+          ctx.lineTo(dir * 62, 92);
+          ctx.stroke();
+        });
+        ctx.strokeStyle = "#1E3A63";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-48, 86);
+        ctx.lineTo(48, 86);
+        ctx.stroke();
+
+        // Double Parachute carbone en V (Haut)
+        [-1, 1].forEach((dir) => {
+          ctx.save();
+          ctx.translate(dir * 42, -52);
+          ctx.rotate(dir * 0.52);
+
+          if (wParachute > 0.05) {
+            ctx.shadowColor = `rgba(255, 255, 255, ${0.55 * wParachute})`;
+            ctx.shadowBlur = 24 * wParachute;
+          }
+
+          ctx.fillStyle = "#071120";
+          roundedRect(ctx, -23, -12, 46, 16, 4);
+          ctx.fill();
+
+          ctx.fillStyle = carbon;
+          roundedRect(ctx, -22, -88, 44, 78, 6);
+          ctx.fill();
+
+          const cylShade = ctx.createLinearGradient(-22, 0, 22, 0);
+          cylShade.addColorStop(0, "rgba(0, 0, 0, 0.65)");
+          cylShade.addColorStop(0.3, "rgba(255, 255, 255, 0.22)");
+          cylShade.addColorStop(0.6, "rgba(255, 255, 255, 0.03)");
+          cylShade.addColorStop(1, "rgba(0, 0, 0, 0.75)");
+          ctx.fillStyle = cylShade;
+          roundedRect(ctx, -22, -88, 44, 78, 6);
+          ctx.fill();
+
+          ctx.fillStyle = "#0B1F3A";
+          ctx.beginPath();
+          ctx.moveTo(-22, -86);
+          ctx.lineTo(-15, -102);
+          ctx.lineTo(0, -106);
+          ctx.lineTo(15, -102);
+          ctx.lineTo(22, -86);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-14, -101);
+          ctx.lineTo(0, -105);
+          ctx.lineTo(14, -101);
+          ctx.stroke();
+
+          ctx.restore();
+        });
+
+        // Déclencheur central du parachute
+        ctx.fillStyle = "#16325B";
+        roundedRect(ctx, -18, -56, 36, 14, 4);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(0, -50, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Châssis central carbone
+        const bodyGrad = ctx.createLinearGradient(0, -45, 0, 55);
+        bodyGrad.addColorStop(0, "#1E3A63");
+        bodyGrad.addColorStop(0.5, "#0B1F3A");
+        bodyGrad.addColorStop(1, "#071120");
+        ctx.fillStyle = bodyGrad;
+        roundedRect(ctx, -56, -42, 112, 88, 18);
+        ctx.fill();
+
+        ctx.fillStyle = carbon;
+        ctx.beginPath();
+        ctx.moveTo(-50, -34);
+        ctx.quadraticCurveTo(0, -48, 50, -34);
+        ctx.lineTo(44, -8);
+        ctx.quadraticCurveTo(0, 2, -44, -8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-48, -34);
+        ctx.quadraticCurveTo(0, -47, 48, -34);
+        ctx.stroke();
+
+        // Bras avant & hélices
+        [-1, 1].forEach((dir) => {
+          ctx.save();
+          ctx.fillStyle = "#16325B";
+          roundedRect(ctx, dir * 52 - 10, -14, 20, 22, 4);
+          ctx.fill();
+
+          ctx.strokeStyle = "#0F223D";
+          ctx.lineWidth = 13;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(dir * 58, -4);
+          ctx.lineTo(dir * 278, 6);
+          ctx.stroke();
+
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(dir * 62, -9);
+          ctx.lineTo(dir * 274, 1);
+          ctx.stroke();
+
+          ctx.fillStyle = "#071120";
+          roundedRect(ctx, dir * 278 - 13, -18, 26, 62, 6);
+          ctx.fill();
+
+          const motorGrad = ctx.createLinearGradient(dir * 278 - 15, 0, dir * 278 + 15, 0);
+          motorGrad.addColorStop(0, "#050B14");
+          motorGrad.addColorStop(0.4, "#1E3A63");
+          motorGrad.addColorStop(1, "#050B14");
+          ctx.fillStyle = motorGrad;
+          roundedRect(ctx, dir * 278 - 15, -24, 30, 16, 4);
+          ctx.fill();
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.shadowColor = "#FFFFFF";
+          ctx.shadowBlur = 10;
+          roundedRect(ctx, dir * 278 - 3.5, 12, 7, 12, 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          const bladeW = 115 * (0.42 + 0.58 * Math.abs(Math.sin(rotorPhase + dir * 0.7)));
+          const rGrad = ctx.createLinearGradient(dir * 278 - bladeW, -28, dir * 278 + bladeW, -28);
+          rGrad.addColorStop(0, "rgba(255, 255, 255, 0.02)");
+          rGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.38)");
+          rGrad.addColorStop(1, "rgba(255, 255, 255, 0.02)");
+          ctx.fillStyle = rGrad;
+          ctx.beginPath();
+          ctx.ellipse(dir * 278, -28, bladeW, 3.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Nacelle Caméra & Vision Intelligente
+        ctx.save();
+        ctx.translate(0, 44);
+
+        if (wCamera > 0.05) {
+          ctx.shadowColor = `rgba(255, 255, 255, ${0.5 * wCamera})`;
+          ctx.shadowBlur = 22 * wCamera;
+        }
+
+        ctx.fillStyle = "#071120";
+        roundedRect(ctx, -24, -10, 48, 14, 4);
+        ctx.fill();
+
+        const gimGrad = ctx.createLinearGradient(-32, 0, 32, 46);
+        gimGrad.addColorStop(0, "#1E3A63");
+        gimGrad.addColorStop(1, "#0B1F3A");
+        ctx.fillStyle = gimGrad;
+        roundedRect(ctx, -32, 2, 64, 46, 8);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = "#000000";
+        roundedRect(ctx, -24, 8, 26, 15, 3);
+        ctx.fill();
+        ctx.fillStyle = "#16325B";
+        roundedRect(ctx, -21, 10, 20, 11, 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.arc(16, 15, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(16, 15, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.arc(-11, 34, 12.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.strokeOpacity = 0.5;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        const lensGrad = ctx.createRadialGradient(-14, 31, 1, -11, 34, 10);
+        lensGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+        lensGrad.addColorStop(0.4, "rgba(30, 58, 99, 0.7)");
+        lensGrad.addColorStop(1, "#000000");
+        ctx.fillStyle = lensGrad;
+        ctx.beginPath();
+        ctx.arc(-11, 34, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.arc(16, 35, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#1E3A63";
+        ctx.beginPath();
+        ctx.arc(16, 35, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        // Laser de Repérage Jour (Gauche)
+        ctx.save();
+        ctx.translate(-54, 52);
+
+        ctx.fillStyle = "#071120";
+        ctx.fillRect(10, -14, 14, 8);
+
+        ctx.fillStyle = "#16325B";
+        roundedRect(ctx, -18, -10, 32, 26, 5);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.24)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = "#000000";
+        ctx.beginPath();
+        ctx.arc(-2, 3, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        const laserPower = 0.35 + 0.65 * wLaser;
+        ctx.fillStyle = `rgba(255, 255, 255, ${laserPower})`;
+        ctx.shadowColor = "#FFFFFF";
+        ctx.shadowBlur = 14 * laserPower;
+        ctx.beginPath();
+        ctx.arc(-2, 3, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (wLaser > 0.05) {
+          const beamGrad = ctx.createLinearGradient(-2, 3, -210, 102);
+          beamGrad.addColorStop(0, `rgba(255, 255, 255, ${0.95 * wLaser})`);
+          beamGrad.addColorStop(0.55, `rgba(255, 255, 255, ${0.42 * wLaser})`);
+          beamGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.strokeStyle = beamGrad;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(-2, 3);
+          ctx.lineTo(-210, 102);
+          ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+        ctx.restore();
+
+        // Projecteur Nuit LED (Droite)
+        ctx.save();
+        ctx.translate(54, 52);
+
+        ctx.fillStyle = "#071120";
+        ctx.fillRect(-22, -12, 16, 8);
+
+        ctx.fillStyle = "#16325B";
+        roundedRect(ctx, -10, -10, 28, 24, 6);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.24)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.shadowColor = "rgba(255, 255, 255, 0.98)";
+        ctx.shadowBlur = 16 + 26 * wSpotlight;
+        ctx.beginPath();
+        ctx.arc(10, 2, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (wSpotlight > 0.04) {
+          ctx.shadowBlur = 0;
+          const coneGrad = ctx.createLinearGradient(10, 2, 240, 88);
+          coneGrad.addColorStop(0, `rgba(255, 255, 255, ${0.58 * wSpotlight})`);
+          coneGrad.addColorStop(0.45, `rgba(255, 255, 255, ${0.2 * wSpotlight})`);
+          coneGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+          ctx.fillStyle = coneGrad;
+          ctx.beginPath();
+          ctx.moveTo(10, -5);
+          ctx.lineTo(245, 32);
+          ctx.lineTo(220, 138);
+          ctx.lineTo(10, 9);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function animationLoop() {
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 0.0001 || needsCanvasRedraw) {
+          currentProgress += diff * LERP_FACTOR;
+          progressBar.style.width = `${(currentProgress * 100).toFixed(3)}%`;
+          updateCallouts(currentProgress);
+
+          if (useVideoMode) {
+            if (isVideoReady && videoDuration > 0 && !video.seeking) {
+              const targetTime = Math.min(
+                videoDuration - 0.001,
+                Math.max(0, currentProgress * videoDuration)
+              );
+              if (Math.abs(video.currentTime - targetTime) > 0.008) {
+                video.currentTime = targetTime;
+              }
+            }
+          } else {
+            renderDroneFrame(currentProgress);
+            needsCanvasRedraw = false;
+          }
+        }
+        requestAnimationFrame(animationLoop);
+      }
+
+      updateScrollTarget();
+      renderDroneFrame(0);
+      requestAnimationFrame(animationLoop);
+
+      // ======================================================================
+      // C. DIAGNOSTIC DE VULNÉRABILITÉ OPÉRATIONNELLE — CLUBS DE LIGUE 1 FRANCE
+      // ======================================================================
+      let selectedEvent = "standard";
+      let selectedZone = "tribunes";
+
+      const eventButtons = document.querySelectorAll("#diag-event-choices .choice-pill");
+      const zoneButtons = document.querySelectorAll("#diag-zone-choices .choice-pill");
+      const shieldCards = document.querySelectorAll(".shield-card");
+
+      const descDisciplinaire = document.getElementById("desc-disciplinaire");
+      const descJuridique = document.getElementById("desc-juridique");
+      const descOperationnel = document.getElementById("desc-operationnel");
+      const descBilletterie = document.getElementById("desc-billetterie");
+
+      const ligue1DiagnosticMatrix = {
+        standard: {
+          disciplinaire: "Prévention des amendes pour engins pyrotechniques, fermetures partielles de tribunes et matchs à huis clos prononcés par la Commission de Discipline de la LFP.",
+          juridique: "Séquences vidéo haute définition horodatées démontrant la diligence du club de Ligue 1 auprès des délégués LFP, de la préfecture et des autorités judiciaires.",
+          operationnel: "Guidage instantané par laser de jour ou faisceau lumineux de nuit des stadiers déjà déployés en tribune, accélérant la levée de doute sans surcoût d'effectif.",
+          billetterie: "Préservation des recettes guichets et hospitalités VIP en évitant les sanctions de huis clos tout en garantissant une ambiance sécurisée pour les supporters et diffuseurs."
+        },
+        derby: {
+          disciplinaire: "Protection renforcée des tribunes ultras et parcages visiteurs lors des matchs classés à risque DNLH afin d'éviter les retraits de points ou fermetures fermes de tribunes.",
+          juridique: "Traçabilité complète des incidents de tribune et jets de projectiles transmise en temps réel au PC Sécurité et aux représentants de la LFP.",
+          operationnel: "Supervision simultanée des kops, zones tampons et cortèges d'avant-match pour orienter immédiatement les stadiers et forces mobiles sur les points de tension.",
+          billetterie: "Maintien de l'intégrité du calendrier à domicile et sauvegarde de l'image institutionnelle du club de Ligue 1 auprès des partenaires nationaux."
+        },
+        europe: {
+          disciplinaire: "Double conformité aux exigences de la Commission de Discipline de la LFP et aux protocoles de sécurité des compétitions européennes en soirée.",
+          juridique: "Archivage probatoire haute précision couvrant les flux internationaux, contrôles d'accès et mouvements nocturnes autour de l'enceinte.",
+          operationnel: "Éclairage ciblé par projecteur nuit et détection thermique pour sécuriser les arrivées nocturnes, parkings officiels et flux de sortie tardifs.",
+          billetterie: "Expérience stade irréprochable lors des grandes affiches à guichets fermés et valorisation des espaces hospitalités à forte valeur ajoutée."
+        }
+      };
+
+      const priorityMap = {
+        tribunes: ["disciplinaire", "operationnel"],
+        abords: ["operationnel", "juridique"],
+        ombres: ["operationnel", "billetterie"]
+      };
+
+      function refreshDiagnostic() {
+        const copy = ligue1DiagnosticMatrix[selectedEvent];
+        descDisciplinaire.textContent = copy.disciplinaire;
+        descJuridique.textContent = copy.juridique;
+        descOperationnel.textContent = copy.operationnel;
+        descBilletterie.textContent = copy.billetterie;
+
+        const priorities = priorityMap[selectedZone] || [];
+        shieldCards.forEach((card) => {
+          const isPrio = priorities.includes(card.dataset.shield);
+          card.classList.toggle("is-priority", isPrio);
+          card.querySelector(".shield-badge").textContent = isPrio
+            ? "Priorité Active"
+            : "Protection Renforcée";
+        });
+      }
+
+      eventButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          eventButtons.forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedEvent = btn.dataset.event;
+          refreshDiagnostic();
+        });
+      });
+
+      zoneButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          zoneButtons.forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedZone = btn.dataset.zone;
+          refreshDiagnostic();
+        });
+      });
+
+      // ======================================================================
+      // D. BASCULE TARIFAIRE (PRESTATION PONCTUELLE / ABONNEMENT SAISON)
+      // ======================================================================
+      const billingBtns = document.querySelectorAll(".billing-btn");
+      const priceValues = document.querySelectorAll(".price-value");
+      const priceUnits = document.querySelectorAll(".price-unit");
+
+      billingBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.billing;
+          billingBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          priceValues.forEach((el) => {
+            el.textContent = el.dataset[mode];
+          });
+          priceUnits.forEach((el) => {
+            el.textContent = mode === "ponctuel" ? el.dataset.unitPonctuel : el.dataset.unitAbonnement;
+          });
+        });
+      });
+
+      // ======================================================================
+      // E. MODALE DE RÉSERVATION PAR RÉGION EN FRANCE
+      // ======================================================================
+      const modal = document.getElementById("booking-modal");
+      const openModalBtns = document.querySelectorAll("[data-open-modal]");
+      const closeModalBtn = document.getElementById("modal-close-btn");
+      const doneModalBtn = document.getElementById("modal-done-btn");
+      const offerSelect = document.getElementById("offer-select");
+      const regionSelect = document.getElementById("region-select");
+      const eventTypeSelect = document.getElementById("event-type-select");
+      const orgInput = document.getElementById("org-input");
+      const deploymentForm = document.getElementById("deployment-form");
+      const formView = document.getElementById("modal-form-view");
+      const confirmView = document.getElementById("modal-confirmation-view");
+      const confirmSummary = document.getElementById("confirmation-summary");
+
+      function openModal(presetOffer) {
+        if (presetOffer) {
+          offerSelect.value = presetOffer;
+        }
+        formView.style.display = "block";
+        confirmView.classList.remove("is-active");
+        modal.classList.add("is-open");
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+      }
+
+      openModalBtns.forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn.dataset.openModal));
+      });
+
+      closeModalBtn.addEventListener("click", closeModal);
+      doneModalBtn.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      deploymentForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        confirmSummary.textContent = `Votre demande pour la région ${regionSelect.value} (${eventTypeSelect.value} — ${offerSelect.value}) a bien été transmise. Un conseiller opérationnel O.R.I.O.N vous contactera à l'adresse ${orgInput.value}.`;
+        formView.style.display = "none";
+        confirmView.classList.add("is-active");
+      });
+    })();
+  </script>
+</body>
+</html>
